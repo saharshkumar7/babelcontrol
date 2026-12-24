@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "babelcontrol"
+version = "0.1.0"
+description = "Cross-Lingual & Code-Mixed AI Control Evaluation and Runtime Defense (BabelControl-Eval + AegisGuard)"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+authors = [
+    {name = "Saharsh Kumar", email = "saharshkumar7@users.noreply.github.com"}
+]
+dependencies = [
+    "numpy>=1.26",
+    "onnxruntime>=1.18",
+    "pydantic>=2.0",
+]
+
+[project.optional-dependencies]
+train = [
+    "scikit-learn>=1.4",
+    "onnx>=1.16",
+    "skl2onnx>=1.16",
+]
+serve = [
+    "fastapi>=0.110",
+    "uvicorn>=0.29",
+]
+dev = [
+    "pytest>=8.0",
+    "pyyaml>=6.0",
+]
+
+[project.scripts]
+babelcontrol = "babelcontrol.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["babelcontrol*"]

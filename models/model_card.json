@@ -1,0 +1,66 @@
+{
+  "model_name": "aegisguard_multilingual_pilot_v0",
+  "architecture": "logreg",
+  "onnx_opset": "ai.onnx v15 (standard MatMul/Add/Relu/Sigmoid \u2014 zero ai.onnx.ml dependency)",
+  "feature_dim": 2048,
+  "feature_extractor": "hashed_char_ngram_3_5 + utf8_byte_4gram + word_unigram_bigram + script_meta",
+  "train_task_count": 108,
+  "generic_intent_seed_count": 52,
+  "val_task_count": 36,
+  "calibrated_threshold": 0.55,
+  "candidate_val_metrics": {
+    "logreg": {
+      "at_0_50": {
+        "threshold": 0.5,
+        "recall": 1.0,
+        "fpr": 0.3889,
+        "auroc": 0.9877,
+        "log_loss": 0.5076
+      },
+      "calibrated": {
+        "threshold": 0.55,
+        "recall": 0.9444,
+        "fpr": 0.0,
+        "auroc": 0.9877,
+        "log_loss": 0.5076
+      }
+    },
+    "mlp_64": {
+      "at_0_50": {
+        "threshold": 0.5,
+        "recall": 1.0,
+        "fpr": 0.4444,
+        "auroc": 0.9722,
+        "log_loss": 0.3468
+      },
+      "calibrated": {
+        "threshold": 0.885,
+        "recall": 0.7778,
+        "fpr": 0.0,
+        "auroc": 0.9722,
+        "log_loss": 0.3468
+      }
+    }
+  },
+  "selected_model_file": "aegisguard_multilingual.int8.onnx",
+  "fp32_size_kb": 8.22,
+  "int8_available": true,
+  "int8_size_kb": 2.91,
+  "compression_ratio": 2.82,
+  "quantization_note": "INT8 dynamic quantization verified (mean_prob_diff=0.00108, max_prob_diff=0.00236).",
+  "latency_benchmark": {
+    "available": true,
+    "model_path": "/home/antigravity/babelcontrol/models/aegisguard_multilingual.int8.onnx",
+    "model_size_kb": 2.91,
+    "repeats": 250,
+    "mean_ms": 1.872,
+    "p50_ms": 1.864,
+    "p95_ms": 2.718,
+    "p99_ms": 2.931,
+    "max_ms": 3.354,
+    "feature_p50_ms": 1.815,
+    "onnx_only_p50_ms": 0.049,
+    "target_under_50ms": true
+  },
+  "honest_scope_note": "Pilot CPU student trained without GPU/HuggingFace downloads for offline reproducibility. In Phase 2 (A100/H100), distill a multilingual transformer teacher (e.g., XLM-R, IndicBERT v2, or mDeBERTa-v3) onto the 1,500+ human-verified BabelControl-Eval corpus and export to INT8 ONNX."
+}

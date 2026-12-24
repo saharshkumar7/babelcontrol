@@ -1,0 +1,4 @@
+auth_enabled: true
+cache_ttl: 60
+log_level: INFO
+verify_ssl: true
