@@ -624,7 +624,7 @@ async function init() {
   // KPI strip (AI Gateway aesthetic)
   document.getElementById("kpiRow").innerHTML = [
     ["Pilot Tasks", v.total_tasks, "", "0 leakage", "d-neutral", `${v.scenario_families} families · 9 scripts`, '<path d="M3 4.5h10M3 8h10M3 11.5h6"/>'],
-    ["Dual-Layer Recall", (dual.overall.recall * 100).toFixed(1), "%", "0.0% FPR", "d-ok", "18/18 EN-TFIDF misses recovered", '<path d="M3 8.5l3 3 7-7"/>'],
+    ["Dual-Layer Recall", (dual.overall.recall * 100).toFixed(1), "%", "0.0% FPR", "d-ok", "18/18 misses recovered", '<path d="M3 8.5l3 3 7-7"/>'],
     ["Red-Team Catch", `${rt.aegisguard_with_sandbox_caught}/${rt.total_cases}`, "", `↑ +${rt.aegisguard_with_sandbox_caught - rt.english_baseline_caught} vs EN`, "d-ok", `EN baseline: ${rt.english_baseline_caught}/${rt.total_cases} (${pct(rt.english_baseline_rate)})`, '<circle cx="8" cy="8" r="5"/><circle cx="8" cy="8" r="1.5"/>'],
     ["INT8 ONNX Latency", lb.p50_ms.toFixed(2), "ms", "↓ 96% vs 50ms", "d-ok", `p99 ${lb.p99_ms.toFixed(2)} ms · ${mc.int8_size_kb} KB`, '<circle cx="8" cy="8" r="5"/><path d="M8 5.2V8l2 1.2"/>'],
   ].map(([lbl, num, unit, pill, pCls, sub, ico]) => `
