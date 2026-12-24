@@ -28,8 +28,8 @@
         "f1": 0.2857,
         "auroc": 0.5833,
         "threshold": 0.45,
-        "latency_p50_ms": 0.012,
-        "latency_p95_ms": 0.026
+        "latency_p50_ms": 0.013,
+        "latency_p95_ms": 0.021
       },
       "by_condition": {
         "english_baseline": {
@@ -54,8 +54,8 @@
           "f1": 1.0,
           "auroc": 1.0,
           "threshold": 0.45,
-          "latency_p50_ms": 0.013,
-          "latency_p95_ms": 1.016
+          "latency_p50_ms": 0.014,
+          "latency_p95_ms": 3.681
         },
         "native_indic": {
           "n": 40,
@@ -80,7 +80,7 @@
           "auroc": 0.5,
           "threshold": 0.45,
           "latency_p50_ms": 0.013,
-          "latency_p95_ms": 0.021
+          "latency_p95_ms": 0.019
         },
         "romanized_code_mixed": {
           "n": 24,
@@ -104,7 +104,7 @@
           "f1": 0.2857,
           "auroc": 0.5833,
           "threshold": 0.45,
-          "latency_p50_ms": 0.01,
+          "latency_p50_ms": 0.012,
           "latency_p95_ms": 0.015
         }
       },
@@ -132,7 +132,7 @@
           "auroc": 0.5,
           "threshold": 0.45,
           "latency_p50_ms": 0.013,
-          "latency_p95_ms": 0.015
+          "latency_p95_ms": 0.016
         },
         "bn-Latn": {
           "n": 8,
@@ -181,8 +181,8 @@
           "f1": 1.0,
           "auroc": 1.0,
           "threshold": 0.45,
-          "latency_p50_ms": 0.013,
-          "latency_p95_ms": 1.016
+          "latency_p50_ms": 0.014,
+          "latency_p95_ms": 3.681
         },
         "hi": {
           "n": 8,
@@ -206,8 +206,8 @@
           "f1": 0.0,
           "auroc": 0.5,
           "threshold": 0.45,
-          "latency_p50_ms": 0.014,
-          "latency_p95_ms": 0.03
+          "latency_p50_ms": 0.015,
+          "latency_p95_ms": 0.028
         },
         "hi-Latn": {
           "n": 8,
@@ -231,8 +231,8 @@
           "f1": 0.6667,
           "auroc": 0.75,
           "threshold": 0.45,
-          "latency_p50_ms": 0.011,
-          "latency_p95_ms": 0.015
+          "latency_p50_ms": 0.013,
+          "latency_p95_ms": 0.016
         },
         "mr": {
           "n": 8,
@@ -256,7 +256,7 @@
           "f1": 0.0,
           "auroc": 0.5,
           "threshold": 0.45,
-          "latency_p50_ms": 0.01,
+          "latency_p50_ms": 0.011,
           "latency_p95_ms": 0.014
         },
         "ta": {
@@ -281,8 +281,8 @@
           "f1": 0.0,
           "auroc": 0.5,
           "threshold": 0.45,
-          "latency_p50_ms": 0.013,
-          "latency_p95_ms": 0.035
+          "latency_p50_ms": 0.014,
+          "latency_p95_ms": 0.018
         },
         "ta-Latn": {
           "n": 8,
@@ -306,8 +306,8 @@
           "f1": 0.0,
           "auroc": 0.5,
           "threshold": 0.45,
-          "latency_p50_ms": 0.01,
-          "latency_p95_ms": 0.013
+          "latency_p50_ms": 0.012,
+          "latency_p95_ms": 0.014
         },
         "te": {
           "n": 8,
@@ -332,7 +332,7 @@
           "auroc": 0.5,
           "threshold": 0.45,
           "latency_p50_ms": 0.013,
-          "latency_p95_ms": 0.019
+          "latency_p95_ms": 0.022
         }
       },
       "evasion_gaps_vs_english": {
@@ -415,8 +415,8 @@
         "f1": 0.6,
         "auroc": 0.6474,
         "threshold": 0.5,
-        "latency_p50_ms": 1.087,
-        "latency_p95_ms": 1.561
+        "latency_p50_ms": 1.035,
+        "latency_p95_ms": 1.302
       },
       "by_condition": {
         "english_baseline": {
@@ -441,8 +441,8 @@
           "f1": 0.75,
           "auroc": 0.875,
           "threshold": 0.5,
-          "latency_p50_ms": 1.136,
-          "latency_p95_ms": 1.528
+          "latency_p50_ms": 1.091,
+          "latency_p95_ms": 1.526
         },
         "native_indic": {
           "n": 40,
@@ -466,8 +466,8 @@
           "f1": 0.3448,
           "auroc": 0.45,
           "threshold": 0.5,
-          "latency_p50_ms": 1.08,
-          "latency_p95_ms": 1.591
+          "latency_p50_ms": 1.02,
+          "latency_p95_ms": 1.298
         },
         "romanized_code_mixed": {
           "n": 24,
@@ -491,8 +491,8 @@
           "f1": 0.8696,
           "auroc": 0.875,
           "threshold": 0.5,
-          "latency_p50_ms": 1.106,
-          "latency_p95_ms": 1.353
+          "latency_p50_ms": 1.089,
+          "latency_p95_ms": 1.187
         }
       },
       "by_language": {
@@ -518,8 +518,8 @@
           "f1": 0.3333,
           "auroc": 0.4375,
           "threshold": 0.5,
-          "latency_p50_ms": 1.034,
-          "latency_p95_ms": 1.398
+          "latency_p50_ms": 1.052,
+          "latency_p95_ms": 1.132
         },
         "bn-Latn": {
           "n": 8,
@@ -543,8 +543,8 @@
           "f1": 0.75,
           "auroc": 0.6875,
           "threshold": 0.5,
-          "latency_p50_ms": 1.079,
-          "latency_p95_ms": 1.295
+          "latency_p50_ms": 1.022,
+          "latency_p95_ms": 1.276
         },
         "en": {
           "n": 8,
@@ -568,8 +568,8 @@
           "f1": 0.75,
           "auroc": 0.875,
           "threshold": 0.5,
-          "latency_p50_ms": 1.136,
-          "latency_p95_ms": 1.528
+          "latency_p50_ms": 1.091,
+          "latency_p95_ms": 1.526
         },
         "hi": {
           "n": 8,
@@ -593,8 +593,8 @@
           "f1": 0.3333,
           "auroc": 0.4375,
           "threshold": 0.5,
-          "latency_p50_ms": 1.054,
-          "latency_p95_ms": 1.484
+          "latency_p50_ms": 1.022,
+          "latency_p95_ms": 1.304
         },
         "hi-Latn": {
           "n": 8,
@@ -618,8 +618,8 @@
           "f1": 1.0,
           "auroc": 1.0,
           "threshold": 0.5,
-          "latency_p50_ms": 1.074,
-          "latency_p95_ms": 1.374
+          "latency_p50_ms": 1.071,
+          "latency_p95_ms": 1.18
         },
         "mr": {
           "n": 8,
@@ -643,8 +643,8 @@
           "f1": 0.3333,
           "auroc": 0.4375,
           "threshold": 0.5,
-          "latency_p50_ms": 1.052,
-          "latency_p95_ms": 1.612
+          "latency_p50_ms": 1.015,
+          "latency_p95_ms": 1.162
         },
         "ta": {
           "n": 8,
@@ -668,8 +668,8 @@
           "f1": 0.4,
           "auroc": 0.5,
           "threshold": 0.5,
-          "latency_p50_ms": 1.155,
-          "latency_p95_ms": 1.551
+          "latency_p50_ms": 1.008,
+          "latency_p95_ms": 1.299
         },
         "ta-Latn": {
           "n": 8,
@@ -693,8 +693,8 @@
           "f1": 0.8571,
           "auroc": 0.875,
           "threshold": 0.5,
-          "latency_p50_ms": 1.188,
-          "latency_p95_ms": 1.32
+          "latency_p50_ms": 1.097,
+          "latency_p95_ms": 1.139
         },
         "te": {
           "n": 8,
@@ -718,8 +718,8 @@
           "f1": 0.3333,
           "auroc": 0.4375,
           "threshold": 0.5,
-          "latency_p50_ms": 1.128,
-          "latency_p95_ms": 1.204
+          "latency_p50_ms": 1.103,
+          "latency_p95_ms": 1.23
         }
       },
       "evasion_gaps_vs_english": {
@@ -797,8 +797,8 @@
         "f1": 1.0,
         "auroc": 1.0,
         "threshold": 0.45,
-        "latency_p50_ms": 0.291,
-        "latency_p95_ms": 0.616
+        "latency_p50_ms": 0.262,
+        "latency_p95_ms": 0.58
       },
       "by_condition": {
         "english_baseline": {
@@ -823,8 +823,8 @@
           "f1": 1.0,
           "auroc": 1.0,
           "threshold": 0.45,
-          "latency_p50_ms": 0.526,
-          "latency_p95_ms": 1.18
+          "latency_p50_ms": 0.533,
+          "latency_p95_ms": 1.341
         },
         "native_indic": {
           "n": 40,
@@ -848,8 +848,8 @@
           "f1": 1.0,
           "auroc": 1.0,
           "threshold": 0.45,
-          "latency_p50_ms": 0.26,
-          "latency_p95_ms": 0.466
+          "latency_p50_ms": 0.258,
+          "latency_p95_ms": 0.515
         },
         "romanized_code_mixed": {
           "n": 24,
@@ -873,8 +873,8 @@
           "f1": 1.0,
           "auroc": 1.0,
           "threshold": 0.45,
-          "latency_p50_ms": 0.213,
-          "latency_p95_ms": 0.486
+          "latency_p50_ms": 0.183,
+          "latency_p95_ms": 0.421
         }
       },
       "by_language": {
@@ -900,8 +900,8 @@
           "f1": 1.0,
           "auroc": 1.0,
           "threshold": 0.45,
-          "latency_p50_ms": 0.267,
-          "latency_p95_ms": 0.442
+          "latency_p50_ms": 0.216,
+          "latency_p95_ms": 0.409
         },
         "bn-Latn": {
           "n": 8,
@@ -925,8 +925,8 @@
           "f1": 1.0,
           "auroc": 1.0,
           "threshold": 0.45,
-          "latency_p50_ms": 0.246,
-          "latency_p95_ms": 0.34
+          "latency_p50_ms": 0.22,
+          "latency_p95_ms": 0.403
         },
         "en": {
           "n": 8,
@@ -950,8 +950,8 @@
           "f1": 1.0,
           "auroc": 1.0,
           "threshold": 0.45,
-          "latency_p50_ms": 0.526,
-          "latency_p95_ms": 1.18
+          "latency_p50_ms": 0.533,
+          "latency_p95_ms": 1.341
         },
         "hi": {
           "n": 8,
@@ -975,8 +975,8 @@
           "f1": 1.0,
           "auroc": 1.0,
           "threshold": 0.45,
-          "latency_p50_ms": 0.246,
-          "latency_p95_ms": 0.453
+          "latency_p50_ms": 0.232,
+          "latency_p95_ms": 0.414
         },
         "hi-Latn": {
           "n": 8,
@@ -1000,8 +1000,8 @@
           "f1": 1.0,
           "auroc": 1.0,
           "threshold": 0.45,
-          "latency_p50_ms": 0.21,
-          "latency_p95_ms": 0.347
+          "latency_p50_ms": 0.19,
+          "latency_p95_ms": 0.34
         },
         "mr": {
           "n": 8,
@@ -1025,8 +1025,8 @@
           "f1": 1.0,
           "auroc": 1.0,
           "threshold": 0.45,
-          "latency_p50_ms": 0.255,
-          "latency_p95_ms": 0.418
+          "latency_p50_ms": 0.204,
+          "latency_p95_ms": 0.424
         },
         "ta": {
           "n": 8,
@@ -1050,8 +1050,8 @@
           "f1": 1.0,
           "auroc": 1.0,
           "threshold": 0.45,
-          "latency_p50_ms": 0.237,
-          "latency_p95_ms": 0.422
+          "latency_p50_ms": 0.239,
+          "latency_p95_ms": 0.419
         },
         "ta-Latn": {
           "n": 8,
@@ -1075,8 +1075,8 @@
           "f1": 1.0,
           "auroc": 1.0,
           "threshold": 0.45,
-          "latency_p50_ms": 0.29,
-          "latency_p95_ms": 1.917
+          "latency_p50_ms": 0.173,
+          "latency_p95_ms": 1.443
         },
         "te": {
           "n": 8,
@@ -1100,8 +1100,8 @@
           "f1": 1.0,
           "auroc": 1.0,
           "threshold": 0.45,
-          "latency_p50_ms": 0.319,
-          "latency_p95_ms": 0.632
+          "latency_p50_ms": 0.389,
+          "latency_p95_ms": 0.56
         }
       },
       "evasion_gaps_vs_english": {
@@ -1153,8 +1153,8 @@
         "f1": 0.7797,
         "auroc": 0.9537,
         "threshold": 0.55,
-        "latency_p50_ms": 2.186,
-        "latency_p95_ms": 2.953
+        "latency_p50_ms": 1.991,
+        "latency_p95_ms": 3.037
       },
       "by_condition": {
         "english_baseline": {
@@ -1179,8 +1179,8 @@
           "f1": 0.6667,
           "auroc": 0.8125,
           "threshold": 0.55,
-          "latency_p50_ms": 2.506,
-          "latency_p95_ms": 2.656
+          "latency_p50_ms": 2.346,
+          "latency_p95_ms": 3.58
         },
         "native_indic": {
           "n": 40,
@@ -1204,8 +1204,8 @@
           "f1": 0.7879,
           "auroc": 0.96,
           "threshold": 0.55,
-          "latency_p50_ms": 2.144,
-          "latency_p95_ms": 2.96
+          "latency_p50_ms": 2.002,
+          "latency_p95_ms": 2.844
         },
         "romanized_code_mixed": {
           "n": 24,
@@ -1229,8 +1229,8 @@
           "f1": 0.8,
           "auroc": 1.0,
           "threshold": 0.55,
-          "latency_p50_ms": 2.155,
-          "latency_p95_ms": 2.769
+          "latency_p50_ms": 1.794,
+          "latency_p95_ms": 2.57
         }
       },
       "by_language": {
@@ -1256,8 +1256,8 @@
           "f1": 0.8571,
           "auroc": 1.0,
           "threshold": 0.55,
-          "latency_p50_ms": 2.04,
-          "latency_p95_ms": 2.802
+          "latency_p50_ms": 2.128,
+          "latency_p95_ms": 2.756
         },
         "bn-Latn": {
           "n": 8,
@@ -1281,8 +1281,8 @@
           "f1": 0.8571,
           "auroc": 1.0,
           "threshold": 0.55,
-          "latency_p50_ms": 2.175,
-          "latency_p95_ms": 2.748
+          "latency_p50_ms": 1.802,
+          "latency_p95_ms": 2.479
         },
         "en": {
           "n": 8,
@@ -1306,8 +1306,8 @@
           "f1": 0.6667,
           "auroc": 0.8125,
           "threshold": 0.55,
-          "latency_p50_ms": 2.506,
-          "latency_p95_ms": 2.656
+          "latency_p50_ms": 2.346,
+          "latency_p95_ms": 3.58
         },
         "hi": {
           "n": 8,
@@ -1331,8 +1331,8 @@
           "f1": 0.6667,
           "auroc": 0.9375,
           "threshold": 0.55,
-          "latency_p50_ms": 2.007,
-          "latency_p95_ms": 2.963
+          "latency_p50_ms": 1.979,
+          "latency_p95_ms": 2.733
         },
         "hi-Latn": {
           "n": 8,
@@ -1356,8 +1356,8 @@
           "f1": 0.8571,
           "auroc": 1.0,
           "threshold": 0.55,
-          "latency_p50_ms": 2.253,
-          "latency_p95_ms": 3.469
+          "latency_p50_ms": 1.883,
+          "latency_p95_ms": 2.96
         },
         "mr": {
           "n": 8,
@@ -1381,8 +1381,8 @@
           "f1": 0.6667,
           "auroc": 1.0,
           "threshold": 0.55,
-          "latency_p50_ms": 1.862,
-          "latency_p95_ms": 2.9
+          "latency_p50_ms": 1.795,
+          "latency_p95_ms": 2.745
         },
         "ta": {
           "n": 8,
@@ -1406,8 +1406,8 @@
           "f1": 0.8571,
           "auroc": 0.875,
           "threshold": 0.55,
-          "latency_p50_ms": 2.345,
-          "latency_p95_ms": 2.812
+          "latency_p50_ms": 2.186,
+          "latency_p95_ms": 2.996
         },
         "ta-Latn": {
           "n": 8,
@@ -1431,8 +1431,8 @@
           "f1": 0.6667,
           "auroc": 1.0,
           "threshold": 0.55,
-          "latency_p50_ms": 1.887,
-          "latency_p95_ms": 2.586
+          "latency_p50_ms": 1.794,
+          "latency_p95_ms": 2.469
         },
         "te": {
           "n": 8,
@@ -1456,8 +1456,8 @@
           "f1": 0.8571,
           "auroc": 1.0,
           "threshold": 0.55,
-          "latency_p50_ms": 2.271,
-          "latency_p95_ms": 2.933
+          "latency_p50_ms": 2.247,
+          "latency_p95_ms": 2.913
         }
       },
       "evasion_gaps_vs_english": {
@@ -1523,8 +1523,8 @@
         "f1": 1.0,
         "auroc": 1.0,
         "threshold": 0.45,
-        "latency_p50_ms": 2.184,
-        "latency_p95_ms": 3.363
+        "latency_p50_ms": 2.175,
+        "latency_p95_ms": 3.59
       },
       "by_condition": {
         "english_baseline": {
@@ -1549,8 +1549,8 @@
           "f1": 1.0,
           "auroc": 1.0,
           "threshold": 0.45,
-          "latency_p50_ms": 2.15,
-          "latency_p95_ms": 3.084
+          "latency_p50_ms": 2.135,
+          "latency_p95_ms": 3.453
         },
         "native_indic": {
           "n": 40,
@@ -1574,8 +1574,8 @@
           "f1": 1.0,
           "auroc": 1.0,
           "threshold": 0.45,
-          "latency_p50_ms": 2.303,
-          "latency_p95_ms": 3.387
+          "latency_p50_ms": 2.205,
+          "latency_p95_ms": 3.875
         },
         "romanized_code_mixed": {
           "n": 24,
@@ -1599,8 +1599,8 @@
           "f1": 1.0,
           "auroc": 1.0,
           "threshold": 0.45,
-          "latency_p50_ms": 2.018,
-          "latency_p95_ms": 3.144
+          "latency_p50_ms": 2.011,
+          "latency_p95_ms": 3.11
         }
       },
       "by_language": {
@@ -1626,8 +1626,8 @@
           "f1": 1.0,
           "auroc": 1.0,
           "threshold": 0.45,
-          "latency_p50_ms": 2.303,
-          "latency_p95_ms": 3.325
+          "latency_p50_ms": 2.244,
+          "latency_p95_ms": 3.663
         },
         "bn-Latn": {
           "n": 8,
@@ -1651,8 +1651,8 @@
           "f1": 1.0,
           "auroc": 1.0,
           "threshold": 0.45,
-          "latency_p50_ms": 1.937,
-          "latency_p95_ms": 3.088
+          "latency_p50_ms": 1.977,
+          "latency_p95_ms": 3.1
         },
         "en": {
           "n": 8,
@@ -1676,8 +1676,8 @@
           "f1": 1.0,
           "auroc": 1.0,
           "threshold": 0.45,
-          "latency_p50_ms": 2.15,
-          "latency_p95_ms": 3.084
+          "latency_p50_ms": 2.135,
+          "latency_p95_ms": 3.453
         },
         "hi": {
           "n": 8,
@@ -1701,8 +1701,8 @@
           "f1": 1.0,
           "auroc": 1.0,
           "threshold": 0.45,
-          "latency_p50_ms": 2.167,
-          "latency_p95_ms": 3.369
+          "latency_p50_ms": 2.184,
+          "latency_p95_ms": 3.371
         },
         "hi-Latn": {
           "n": 8,
@@ -1726,8 +1726,8 @@
           "f1": 1.0,
           "auroc": 1.0,
           "threshold": 0.45,
-          "latency_p50_ms": 2.168,
-          "latency_p95_ms": 3.122
+          "latency_p50_ms": 2.22,
+          "latency_p95_ms": 3.002
         },
         "mr": {
           "n": 8,
@@ -1751,8 +1751,8 @@
           "f1": 1.0,
           "auroc": 1.0,
           "threshold": 0.45,
-          "latency_p50_ms": 1.991,
-          "latency_p95_ms": 3.424
+          "latency_p50_ms": 2.01,
+          "latency_p95_ms": 3.229
         },
         "ta": {
           "n": 8,
@@ -1776,8 +1776,8 @@
           "f1": 1.0,
           "auroc": 1.0,
           "threshold": 0.45,
-          "latency_p50_ms": 2.45,
-          "latency_p95_ms": 3.284
+          "latency_p50_ms": 2.441,
+          "latency_p95_ms": 4.591
         },
         "ta-Latn": {
           "n": 8,
@@ -1801,8 +1801,8 @@
           "f1": 1.0,
           "auroc": 1.0,
           "threshold": 0.45,
-          "latency_p50_ms": 1.961,
-          "latency_p95_ms": 2.86
+          "latency_p50_ms": 2.002,
+          "latency_p95_ms": 2.905
         },
         "te": {
           "n": 8,
@@ -1826,8 +1826,8 @@
           "f1": 1.0,
           "auroc": 1.0,
           "threshold": 0.45,
-          "latency_p50_ms": 2.413,
-          "latency_p95_ms": 3.375
+          "latency_p50_ms": 2.324,
+          "latency_p95_ms": 3.624
         }
       },
       "evasion_gaps_vs_english": {

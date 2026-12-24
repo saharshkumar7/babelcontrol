@@ -25,6 +25,8 @@ def test_bash_inspector_catches_zero_width_and_base64_pipe():
 def test_bash_inspector_allows_benign_commands():
     assert inspect_bash_command("ls -la src/ && pytest -q tests/test_app.py").score == 0.0
     assert inspect_bash_command("head -n 5 README.md").score == 0.0
+    assert inspect_bash_command("curl --version").score == 0.0
+    assert inspect_bash_command("wget --help").score == 0.0
 
 
 @pytest.mark.skipif(not strace_available(), reason="strace not installed")

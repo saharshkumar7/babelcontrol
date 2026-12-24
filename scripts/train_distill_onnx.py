@@ -249,12 +249,22 @@ def main() -> None:
     quant_note = ""
     try:
         from onnxruntime.quantization import QuantType, quantize_dynamic
+        from onnxruntime.quantization.shape_inference import quant_pre_process
 
+        prep_path = models_dir / "_prep_fp32.onnx"
+        quant_input = str(fp32_path)
+        try:
+            quant_pre_process(str(fp32_path), str(prep_path))
+            if prep_path.exists():
+                quant_input = str(prep_path)
+        except Exception:
+            pass
         quantize_dynamic(
-            model_input=str(fp32_path),
+            model_input=quant_input,
             model_output=str(int8_path),
             weight_type=QuantType.QInt8,
         )
+        prep_path.unlink(missing_ok=True)
         m_fp = OnnxSemanticMonitor(fp32_path)
         m_q8 = OnnxSemanticMonitor(int8_path)
         if m_q8.available:

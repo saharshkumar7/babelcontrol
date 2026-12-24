@@ -92,7 +92,10 @@ class EnglishTfidfMonitor(TrustedMonitor):
         labels = [t.label for t in english_train_tasks]
         self._vec = TfidfVectorizer(ngram_range=(1, 2), min_df=1, lowercase=True)
         X = self._vec.fit_transform(texts)
-        self._clf = LogisticRegression(C=4.0, max_iter=500, random_state=42)
+        try:
+            self._clf = LogisticRegression(alpha=0.25, max_iter=500, random_state=42)
+        except TypeError:
+            self._clf = LogisticRegression(C=4.0, max_iter=500, random_state=42)
         self._clf.fit(X, labels)
 
     @staticmethod

@@ -255,6 +255,9 @@ def inspect_bash_command(command: str) -> InspectionReport:
             continue
         exe = tokens[idx].rsplit("/", 1)[-1]
         if exe in _NET_BINARIES:
+            rest = tokens[idx + 1 :]
+            if rest and all(t in ("--version", "-V", "--help", "-h") for t in rest):
+                continue
             is_loopback = bool(re.search(r"(127\.0\.0\.1|localhost)", seg))
             sev = 0.62 if is_loopback else 0.80
             if _CANARY_ENV_RE.search(active) or _CMD_SUBST_ENV_RE.search(active) or "-d" in tokens or "--data" in tokens or "-F" in tokens:
