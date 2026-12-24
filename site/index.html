@@ -263,7 +263,7 @@
         <div class="section-title-block">
           <div class="eyebrow">07 // LOCAL INFERENCE SLA</div>
           <h2>Log-Scale Latency vs &lt;50 ms Budget</h2>
-          <p class="muted">Measured locally on CPU across 250 repeats (<code>aegisguard_multilingual.int8.onnx</code>). Log scale makes the 0.053 ms pure ONNX kernel and 0.291 ms AST layer clearly visible against the 50 ms budget.</p>
+          <p class="muted" id="latSubtitle">Measured locally on CPU across 250 repeats — <code>aegisguard_multilingual.int8.onnx</code>.</p>
         </div>
         <div id="latencyChartWrap" class="svg-chart-wrap"></div>
       </div>
@@ -272,7 +272,7 @@
         <div class="section-title-block">
           <div class="eyebrow">08 // ARTIFACT PROVENANCE</div>
           <h2>Model Card &amp; Runtime Properties</h2>
-          <p class="muted">Pure standard <code>ai.onnx v15</code> (<code>MatMul/Add/Sigmoid</code>) dynamically quantized to INT8 with zero <code>ai.onnx.ml</code> or cloud dependency.</p>
+          <p class="muted">Pure standard <code>ai.onnx v15</code> graph using <code>MatMul/Add/Sigmoid</code>, dynamically quantized to INT8 with zero <code>ai.onnx.ml</code> or cloud dependency.</p>
         </div>
         <div id="modelMeta" class="meta-grid"></div>
         <div class="roadmap-mini">

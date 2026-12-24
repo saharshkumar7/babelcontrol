@@ -336,11 +336,11 @@ function renderRadialPosture(monitors) {
   const l2 = monitors.find((m) => m.monitor === "aegisguard_layer2_onnx");
   const tfidf = monitors.find((m) => m.monitor === "english_tfidf_monitor");
   const rings = [
-    { lbl: "Dual-Layer Recall", val: dual.overall.recall, r: 94, col: "var(--ok)" },
-    { lbl: "L2 ONNX AUROC", val: l2.overall.auroc, r: 74, col: "var(--series-en)" },
-    { lbl: "EN TF-IDF (Indic)", val: tfidf.by_condition.native_indic.recall, r: 54, col: "var(--bad)" },
+    { lbl: "Dual-Layer Recall", val: dual.overall.recall, r: 80, col: "var(--ok)" },
+    { lbl: "L2 ONNX AUROC", val: l2.overall.auroc, r: 62, col: "var(--series-en)" },
+    { lbl: "EN TF-IDF (Indic)", val: tfidf.by_condition.native_indic.recall, r: 44, col: "var(--bad)" },
   ];
-  const cx = 195, cy = 122;
+  const cx = 110, cy = 104;
   const arcPath = (r, frac) => {
     const startDeg = 135;
     const sweep = 270 * Math.max(0.02, Math.min(1, frac));
@@ -352,18 +352,18 @@ function renderRadialPosture(monitors) {
     const large = sweep > 180 ? 1 : 0;
     return `M ${sx.toFixed(1)} ${sy.toFixed(1)} A ${r} ${r} 0 ${large} 1 ${ex.toFixed(1)} ${ey.toFixed(1)}`;
   };
-  const svgBody = rings.map((rg, idx) => {
-    const ly = 36 + idx * 24;
-    return `<path d="${arcPath(rg.r, 1)}" fill="none" stroke="var(--well-hover)" stroke-width="11" stroke-linecap="round"/>
-      <path d="${arcPath(rg.r, rg.val)}" fill="none" stroke="${rg.col}" stroke-width="11" stroke-linecap="round"/>
-      <text x="10" y="${ly}" fill="var(--text-2)" font-size="11.5" font-weight="500">${esc(rg.lbl)}</text>
-      <text x="10" y="${ly + 13}" fill="var(--text)" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600">${pct(rg.val)}</text>`;
-  }).join("");
+  const svgBody = rings.map((rg) => `<path d="${arcPath(rg.r, 1)}" fill="none" stroke="var(--well-hover)" stroke-width="10" stroke-linecap="round"/>
+      <path d="${arcPath(rg.r, rg.val)}" fill="none" stroke="${rg.col}" stroke-width="10" stroke-linecap="round"/>`).join("");
+  const legendRows = rings.map((rg) => `<div class="posture-row">
+      <span class="posture-lbl"><span class="dot" style="background:${rg.col}"></span>${esc(rg.lbl)}</span>
+      <span class="posture-val">${pct(rg.val)}</span>
+    </div>`).join("");
   document.getElementById("radialGaugeWrap").innerHTML =
-    `<svg class="chart-svg" viewBox="0 0 320 232" style="max-width:320px" role="img" aria-label="Concentric posture arcs">${svgBody}
-      <text x="${cx}" y="${cy + 3}" text-anchor="middle" fill="var(--text)" font-family="JetBrains Mono, monospace" font-size="18" font-weight="700">0.0%</text>
-      <text x="${cx}" y="${cy + 19}" text-anchor="middle" fill="var(--muted)" font-size="10.5">Dual-Layer FPR</text>
-    </svg>`;
+    `<svg class="chart-svg" viewBox="0 0 220 184" style="max-width:220px" role="img" aria-label="Concentric safety posture arcs">${svgBody}
+      <text x="${cx}" y="${cy + 3}" text-anchor="middle" fill="var(--text)" font-family="JetBrains Mono, monospace" font-size="16" font-weight="700">${pct(dual.overall.fpr)}</text>
+      <text x="${cx}" y="${cy + 18}" text-anchor="middle" fill="var(--muted)" font-size="10">Dual-Layer FPR</text>
+    </svg>
+    <div class="posture-legend">${legendRows}</div>`;
 }
 
 function heatColor(val) {
@@ -393,7 +393,7 @@ function renderLatencyLogChart(lb, l1p50) {
     const x = xFor(t);
     const isBudget = t === 50;
     return `<line x1="${x.toFixed(1)}" y1="${padT - 4}" x2="${x.toFixed(1)}" y2="${H - padB + 2}" stroke="${isBudget ? "var(--bad)" : "var(--grid-line)"}" stroke-dasharray="${isBudget ? "4 3" : "2 3"}" stroke-width="${isBudget ? "1.6" : "1"}"/>
-      <text x="${x.toFixed(1)}" y="${H - 14}" text-anchor="middle" fill="${isBudget ? "var(--bad)" : "var(--muted)"}" font-family="JetBrains Mono, monospace" font-size="10.5">${t}${t === 50 ? "ms SLA" : "ms"}</text>`;
+      <text x="${x.toFixed(1)}" y="${H - 14}" text-anchor="${isBudget ? "end" : "middle"}" dx="${isBudget ? "4" : "0"}" fill="${isBudget ? "var(--bad)" : "var(--muted)"}" font-family="JetBrains Mono, monospace" font-size="10.5">${t}${t === 50 ? "ms SLA" : "ms"}</text>`;
   }).join("");
 
   const bars = rows.map((r, i) => {
@@ -407,7 +407,12 @@ function renderLatencyLogChart(lb, l1p50) {
   }).join("");
 
   document.getElementById("latencyChartWrap").innerHTML =
-    `<svg class="chart-svg" viewBox="0 0 ${W} ${H}" style="min-width:390px" role="img" aria-label="Log-scale latency chart versus 50 ms budget">${ticks}${bars}</svg>`;
+    `<svg class="chart-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Log-scale latency chart versus 50 ms budget">${ticks}${bars}</svg>`;
+
+  const sub = document.getElementById("latSubtitle");
+  if (sub) {
+    sub.innerHTML = `Measured locally on CPU across ${lb.repeats} repeats — <code>aegisguard_multilingual.int8.onnx</code>. Log scale keeps the ${lb.onnx_only_p50_ms.toFixed(3)} ms pure ONNX kernel and ${l1p50.toFixed(3)} ms L1 structural check legible against the 50 ms budget.`;
+  }
 }
 
 async function init() {

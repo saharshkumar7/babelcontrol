@@ -608,7 +608,35 @@ textarea:focus, select:focus {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding-top: 6px;
+  gap: 10px;
+  padding-top: 4px;
+}
+.posture-legend {
+  width: 100%;
+  max-width: 260px;
+  display: grid;
+  gap: 6px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+}
+.posture-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 12px;
+}
+.posture-lbl {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--text-2);
+}
+.posture-val {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-weight: 600;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
 }
 
 /* Tables */
