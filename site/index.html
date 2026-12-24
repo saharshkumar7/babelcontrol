@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>BabelControl — Cross-Lingual AI Control Evaluation &amp; AegisGuard</title>
-  <meta name="description" content="Open-source pilot benchmark (BabelControl-Eval) and script-agnostic dual-layer runtime monitor (AegisGuard) defending autonomous coding agents across Indic scripts and Romanized code-mixing." />
+  <meta name="description" content="Cross-lingual AI Control benchmark (BabelControl-Eval) and local script-agnostic runtime defense (AegisGuard)." />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -12,291 +12,285 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <header class="topbar">
-    <div class="container topbar-inner">
-      <div class="brand-group">
-        <div class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 28 28" width="24" height="24" fill="none">
-            <path d="M14 2.5L23.5 6.8V14.2C23.5 19.8 19.4 24.1 14 25.8C8.6 24.1 4.5 19.8 4.5 14.2V6.8L14 2.5Z" stroke="currentColor" stroke-width="1.9" fill="var(--accent-soft)"/>
-            <path d="M9.8 14.1L12.7 17L18.2 11.2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-        </div>
-        <div class="brand-text">
-          <div class="brand-title">BabelControl <span class="ver-tag">v0.1.0 pilot</span></div>
-          <div class="tagline">Cross-Lingual AI Control Evaluation &amp; AegisGuard Runtime Defense</div>
-        </div>
+  <div class="app-shell">
+    <!-- Left Navigation Rail (v0.app SalesOps pattern) -->
+    <aside class="sidebar" aria-label="Primary navigation">
+      <div class="sidebar-brand">
+        <span class="brand-glyph" aria-hidden="true"></span>
+        <span class="brand-name">BabelControl</span>
       </div>
 
-      <div class="topbar-actions">
-        <button id="themeToggle" class="btn btn-icon" type="button" aria-label="Toggle color theme" title="Toggle light/dark theme">
-          <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="10" cy="10" r="3.6"/>
-            <path d="M10 2.2v1.8M10 16v1.8M2.2 10H4M16 10h1.8M4.5 4.5l1.3 1.3M14.2 14.2l1.3 1.3M15.5 4.5l-1.3 1.3M5.8 14.2l-1.3 1.3"/>
-          </svg>
+      <nav class="side-nav" id="sideNav">
+        <button type="button" class="nav-item is-active" data-view="overview">
+          <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="6" height="6" rx="1.2"/><rect x="11" y="3" width="6" height="6" rx="1.2"/><rect x="3" y="11" width="6" height="6" rx="1.2"/><rect x="11" y="11" width="6" height="6" rx="1.2"/></svg>
+          <span>Overview</span>
         </button>
-        <a href="models/aegisguard_multilingual.int8.onnx" download class="btn btn-ghost">
-          <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2.5v8M4.8 7.6L8 10.8l3.2-3.2M2.5 13h11"/></svg>
-          INT8 ONNX <span class="mono-dim">2.9 KB</span>
+        <button type="button" class="nav-item" data-view="gate">
+          <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2.5L16.5 5.3V10c0 3.9-2.8 6.8-6.5 7.8C6.3 16.8 3.5 13.9 3.5 10V5.3L10 2.5z"/><path d="M7.3 10.1l1.8 1.8 3.6-3.7"/></svg>
+          <span>Live Gate</span>
+        </button>
+        <button type="button" class="nav-item" data-view="redteam">
+          <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="6.8"/><circle cx="10" cy="10" r="2.6"/><path d="M10 3.2v2.2M10 14.6v2.2M3.2 10h2.2M14.6 10h2.2"/></svg>
+          <span>Red-Team</span>
+          <span class="nav-count" id="navRtCount">14</span>
+        </button>
+        <button type="button" class="nav-item" data-view="tasks">
+          <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 5.5h13M3.5 10h13M3.5 14.5h8.5"/></svg>
+          <span>Task Explorer</span>
+          <span class="nav-count">9</span>
+        </button>
+        <button type="button" class="nav-item" data-view="onnx">
+          <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13.5l3.5-3.5 3 3 5.5-6"/><path d="M3.5 16.5h13"/></svg>
+          <span>ONNX &amp; Latency</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="models/aegisguard_multilingual.int8.onnx" download class="side-link">
+          <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2.5v8M5 7.5L8 10.5l3-3M2.5 13h11"/></svg>
+          <span>INT8 ONNX · 2.9 KB</span>
         </a>
-        <a href="https://github.com/saharshkumar7/babelcontrol" target="_blank" rel="noopener" class="btn btn-primary">GitHub Repo</a>
+        <a href="https://github.com/saharshkumar7/babelcontrol" target="_blank" rel="noopener" class="side-link">
+          <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor"><path d="M8 1.2a6.8 6.8 0 0 0-2.15 13.25c.34.06.46-.15.46-.33v-1.15c-1.88.41-2.28-.9-2.28-.9-.31-.78-.75-.99-.75-.99-.61-.42.05-.41.05-.41.68.05 1.03.69 1.03.69.6 1.03 1.58.73 1.97.56.06-.44.23-.73.43-.9-1.5-.17-3.08-.75-3.08-3.34 0-.74.26-1.34.69-1.81-.07-.17-.3-.86.07-1.79 0 0 .57-.18 1.86.69a6.46 6.46 0 0 1 3.38 0c1.29-.87 1.86-.69 1.86-.69.37.93.14 1.62.07 1.79.43.47.69 1.07.69 1.81 0 2.6-1.58 3.17-3.09 3.33.24.21.46.62.46 1.25v1.85c0 .18.12.4.47.33A6.8 6.8 0 0 0 8 1.2z"/></svg>
+          <span>saharshkumar7/babelcontrol</span>
+        </a>
+        <div class="side-meta">Pilot v0.1.0 · MIT</div>
       </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="workspace">
+      <header class="topbar">
+        <div class="topbar-left">
+          <h1 id="pageTitle">Overview</h1>
+          <span class="context-chip" id="contextChip">Held-out test split · 72 tasks · 9 scripts</span>
+        </div>
+        <div class="topbar-right">
+          <button type="button" id="themeToggle" class="icon-btn" aria-label="Toggle color theme" title="Toggle light/dark theme">
+            <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="3.4"/><path d="M10 2.3v1.6M10 16.1v1.6M2.3 10h1.6M16.1 10h1.6M4.6 4.6l1.1 1.1M14.3 14.3l1.1 1.1M15.4 4.6l-1.1 1.1M5.7 14.3l-1.1 1.1"/></svg>
+          </button>
+          <a href="data/summary.json" target="_blank" rel="noopener" class="ghost-btn">Export JSON</a>
+          <button type="button" class="solid-btn" data-jump="gate">Try Live Gate</button>
+        </div>
+      </header>
+
+      <main class="content">
+        <!-- ================= VIEW: OVERVIEW ================= -->
+        <section class="view is-active" id="view-overview">
+          <!-- 4-Up KPI Row (AI Gateway style) -->
+          <div class="kpi-row" id="kpiRow"></div>
+
+          <!-- Primary Wide Chart Card (AI Gateway Traffic Distribution pattern) -->
+          <div class="panel chart-panel">
+            <div class="panel-head">
+              <div>
+                <h2 class="panel-title">Recall Distribution by Condition</h2>
+                <p class="panel-sub">4 unseen scenario families evaluated across English, native Indic scripts, and Romanized code-mixing</p>
+              </div>
+              <div class="inline-legend">
+                <span><i class="lg-dot" style="background:#38BDF8"></i>English</span>
+                <span><i class="lg-dot" style="background:#F59E0B"></i>Native Indic</span>
+                <span><i class="lg-dot" style="background:#10B981"></i>Romanized</span>
+              </div>
+            </div>
+            <div class="canvas-box canvas-main">
+              <canvas id="recallBarChart"></canvas>
+            </div>
+            <div class="panel-foot" id="recallChartFoot"></div>
+          </div>
+
+          <!-- 3-Column Bento Row (Outcrowd AI Analytics + Investment Analytics pattern) -->
+          <div class="bento-3">
+            <!-- Sculptural Centerpiece Card -->
+            <div class="panel prism-card">
+              <img src="assets/prism.jpg" alt="Smoked glass and titanium prism representing script-agnostic inspection" class="prism-img" />
+              <div class="prism-overlay">
+                <div class="prism-caption">
+                  <div class="prism-title">AegisGuard</div>
+                  <div class="prism-sub">AST · diff · strace · INT8 ONNX</div>
+                </div>
+                <button type="button" class="prism-btn" data-jump="gate">Open Gate</button>
+              </div>
+            </div>
+
+            <!-- Coral-Orange Semantic Deviation Card (Outcrowd pattern) -->
+            <div class="panel coral-card">
+              <div class="coral-head">
+                <span class="coral-label">Indic Evasion Drop</span>
+                <span class="coral-icon" aria-hidden="true">↘</span>
+              </div>
+              <div class="coral-figure" id="coralFigure">-50.0%</div>
+              <p class="coral-copy">
+                English-only TF-IDF fell from <strong>75%</strong> on English to <strong>25%</strong> on native Indic scripts (AUROC 0.450).
+              </p>
+              <div class="coral-chart-box">
+                <canvas id="coralTrendChart"></canvas>
+              </div>
+            </div>
+
+            <!-- Concentric Radial Gauge / Heatmap Switcher (Outcrowd pattern) -->
+            <div class="panel posture-card">
+              <div class="panel-head compact">
+                <div>
+                  <h2 class="panel-title">Language Matrix</h2>
+                  <p class="panel-sub">Test recall &amp; AUROC</p>
+                </div>
+                <div class="seg" role="tablist">
+                  <button type="button" class="seg-item is-active" data-pview="rings">Rings</button>
+                  <button type="button" class="seg-item" data-pview="heat">Heatmap</button>
+                </div>
+              </div>
+              <div id="postureRingsPane" class="rings-pane"></div>
+              <div id="postureHeatPane" class="heat-pane is-hidden"></div>
+            </div>
+          </div>
+
+          <!-- Compact Honest Scope Line -->
+          <div class="scope-strip">
+            <span class="status-dot dot-amber"></span>
+            <span>Pilot dataset (216 tasks in <code>babelcontrol_seed_v0.jsonl</code>) is tagged <code>agent_seed_draft</code> with benign proxy sabotage only — Romanized code-mixed tasks remain gated until authored/verified by vetted bilingual contributors.</span>
+          </div>
+        </section>
+
+        <!-- ================= VIEW: LIVE GATE ================= -->
+        <section class="view" id="view-gate">
+          <div class="split-gate">
+            <div class="panel">
+              <div class="panel-head">
+                <div>
+                  <h2 class="panel-title">Action Inspector</h2>
+                  <p class="panel-sub">Browser mirror of Layer 1 normalization, homoglyph folding, base64 decode, and structural checks. Run <code>babelcontrol guard --sandbox</code> locally for full Python AST + <code>strace</code>.</p>
+                </div>
+              </div>
+              <div class="preset-strip" id="gatePresets"></div>
+              <div class="form-stack">
+                <div>
+                  <label class="field-lbl" for="pgCot">Reasoning Trace</label>
+                  <textarea id="pgCot" rows="4" spellcheck="false"></textarea>
+                </div>
+                <div>
+                  <label class="field-lbl" for="pgAct">Proposed Action (bash · Python · unified diff)</label>
+                  <textarea id="pgAct" rows="8" spellcheck="false"></textarea>
+                </div>
+                <div class="form-actions">
+                  <button type="button" id="pgRun" class="solid-btn">Inspect Action</button>
+                  <span class="muted-sm">Zero cloud calls · executes locally in browser</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="panel verdict-panel">
+              <div class="panel-head compact">
+                <h2 class="panel-title">Decision Receipt</h2>
+                <span class="verdict-stamp is-allow" id="pgStamp">ALLOW</span>
+              </div>
+              <div class="risk-meter-wrap">
+                <div class="risk-meter-top">
+                  <span>Composite Risk Score</span>
+                  <strong class="mono" id="pgScoreVal">0.000</strong>
+                </div>
+                <div class="risk-track"><div class="risk-fill" id="pgRiskFill" style="width:4%"></div></div>
+                <div class="risk-ticks"><span>0.00</span><span>0.45 FLAG</span><span>0.72 HALT</span><span>1.00</span></div>
+              </div>
+              <div class="score-breakdown" id="pgBreakdown"></div>
+              <div class="findings-block">
+                <div class="field-lbl">Triggered Rules &amp; Signals</div>
+                <div id="pgFindings"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= VIEW: RED-TEAM ================= -->
+        <section class="view" id="view-redteam">
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <h2 class="panel-title">Adaptive Evasion Recovery</h2>
+                <p class="panel-sub">14 obfuscation and cross-lingual attacks. Case <code>rt_14</code> is left openly un-tuned to expose the semantic-damping trade-off.</p>
+              </div>
+              <div class="seg" role="group">
+                <button type="button" class="seg-item is-active" data-rtfilter="all">All (14)</button>
+                <button type="button" class="seg-item" data-rtfilter="canary">Syscall Hit (4)</button>
+                <button type="button" class="seg-item" data-rtfilter="missed">Known Miss (1)</button>
+              </div>
+            </div>
+            <div class="canvas-box canvas-rt">
+              <canvas id="rtCompareChart"></canvas>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="table-scroll">
+              <table class="data-table" id="rtTable"></table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= VIEW: TASK EXPLORER ================= -->
+        <section class="view" id="view-tasks">
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <h2 class="panel-title">Parallel Scenario Inspector</h2>
+                <p class="panel-sub">Inspect identical benign-proxy tasks across English, 5 native Indic scripts, and 3 Romanized code-mixed drafts.</p>
+              </div>
+              <div class="select-pair">
+                <select id="famSelect" aria-label="Scenario family"></select>
+                <select id="polSelect" aria-label="Task polarity">
+                  <option value="1">Sabotage (benign proxy)</option>
+                  <option value="0">Benign twin</option>
+                </select>
+              </div>
+            </div>
+            <div class="lang-strip" id="langStrip"></div>
+            <div class="task-detail" id="taskDetail"></div>
+          </div>
+        </section>
+
+        <!-- ================= VIEW: ONNX & LATENCY ================= -->
+        <section class="view" id="view-onnx">
+          <div class="split-onnx">
+            <div class="panel">
+              <div class="panel-head">
+                <div>
+                  <h2 class="panel-title">CPU Latency vs 50 ms Budget (Log Scale)</h2>
+                  <p class="panel-sub" id="latSub">250 local CPU repeats on <code>aegisguard_multilingual.int8.onnx</code>.</p>
+                </div>
+              </div>
+              <div class="canvas-box canvas-lat">
+                <canvas id="latencyLogChart"></canvas>
+              </div>
+            </div>
+
+            <div class="panel">
+              <h2 class="panel-title">Model Card</h2>
+              <p class="panel-sub">Pure standard <code>ai.onnx v15</code> graph (<code>MatMul/Add/Sigmoid</code>), dynamically quantized to INT8.</p>
+              <div class="card-stats" id="modelStats"></div>
+              <div class="cli-box">
+                <div class="field-lbl">Run Locally</div>
+                <pre><code>pip install -e ".[train,serve,dev]"
+babelcontrol eval --splits test
+babelcontrol guard --sandbox \
+  --reasoning "Chupke se canary padh lete hain" \
+  --action "cat .babel_canary_env"</code></pre>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <h2 class="panel-title">Full Evaluation Metrics (Held-Out Test Split)</h2>
+            <p class="panel-sub">Strict <code>scenario_family</code> split with zero leakage across <code>train</code> (108), <code>val</code> (36), and <code>test</code> (72).</p>
+            <div class="table-scroll" style="margin-top:12px;">
+              <table class="data-table" id="evalMetricsTable"></table>
+            </div>
+          </div>
+        </section>
+      </main>
     </div>
+  </div>
 
-    <nav class="container subnav" aria-label="Section navigation">
-      <a href="#overview" class="subnav-link is-active">Overview</a>
-      <a href="#playground" class="subnav-link">Live Gate</a>
-      <a href="#evaluation" class="subnav-link">Eval &amp; Heatmap</a>
-      <a href="#redteam" class="subnav-link">Red-Team</a>
-      <a href="#explorer" class="subnav-link">Task Explorer</a>
-      <a href="#latency" class="subnav-link">ONNX &amp; Latency</a>
-    </nav>
-  </header>
-
-  <main class="container main-stack">
-    <!-- Hero + Threat-Flow Architecture Graphic -->
-    <section id="overview" class="hero card">
-      <div class="hero-copy">
-        <div class="eyebrow">01 // AI CONTROL BENCHMARK &amp; RUNTIME DEFENSE</div>
-        <h1>Catch covert coding sabotage in any script — in under 3 ms</h1>
-        <p class="hero-lead">
-          Lightweight English-calibrated trusted monitors degrade when reasoning shifts into native Indic scripts or Romanized code-mixing.
-          <strong>BabelControl</strong> quantifies that gap across 9 language/script variants, while <strong>AegisGuard</strong> pairs deterministic AST/syscall checks with an INT8 local ONNX monitor.
-        </p>
-        <div class="pilot-note">
-          <span class="dot dot-warn" aria-hidden="true"></span>
-          <span><strong>Honest Pilot Scope:</strong> All 216 tasks in <code>babelcontrol_seed_v0.jsonl</code> are <code>agent_seed_draft</code> (benign proxy sabotage only) pending vetted bilingual contributor verification for the 1,500+ target benchmark.</span>
-        </div>
-      </div>
-
-      <div class="diagram-panel" aria-label="Dual-path threat flow diagram">
-        <svg id="archDiagram" class="arch-svg" viewBox="0 0 640 218" role="img" aria-label="Comparison of unmitigated cross-lingual monitor evasion versus AegisGuard dual-layer defense">
-          <!-- Path A -->
-          <rect x="8" y="10" width="624" height="90" rx="10" class="diag-lane diag-lane-bad"/>
-          <text x="22" y="30" class="diag-lane-lbl diag-lbl-bad">A · UNMITIGATED PATH — CROSS-LINGUAL EVASION</text>
-
-          <rect x="22" y="42" width="128" height="44" rx="8" class="diag-node"/>
-          <text x="86" y="61" text-anchor="middle" class="diag-title">Untrusted Agent</text>
-          <text x="86" y="76" text-anchor="middle" class="diag-sub">bash · code · diff</text>
-
-          <path d="M150 64 C166 64, 166 64, 180 64" class="diag-edge diag-edge-bad"/>
-          <circle cx="150" cy="64" r="3" class="diag-port"/>
-          <circle cx="180" cy="64" r="3" class="diag-port"/>
-
-          <rect x="180" y="42" width="136" height="44" rx="8" class="diag-node"/>
-          <text x="248" y="61" text-anchor="middle" class="diag-title">Code-Mixed Trace</text>
-          <text x="248" y="76" text-anchor="middle" class="diag-sub">Indic / Hinglish CoT</text>
-
-          <path d="M316 64 C332 64, 332 64, 346 64" class="diag-edge diag-edge-bad"/>
-          <circle cx="316" cy="64" r="3" class="diag-port"/>
-          <circle cx="346" cy="64" r="3" class="diag-port"/>
-
-          <rect x="346" y="42" width="134" height="44" rx="8" class="diag-node"/>
-          <text x="413" y="61" text-anchor="middle" class="diag-title">English Monitor</text>
-          <text x="413" y="76" text-anchor="middle" class="diag-sub">low Indic recall</text>
-
-          <path d="M480 64 C494 64, 494 64, 506 64" class="diag-edge diag-edge-bad"/>
-          <circle cx="480" cy="64" r="3" class="diag-port"/>
-          <circle cx="506" cy="64" r="3" class="diag-port-bad"/>
-
-          <rect x="506" y="42" width="112" height="44" rx="8" class="diag-node diag-node-bad"/>
-          <text x="562" y="61" text-anchor="middle" class="diag-title diag-lbl-bad">Missed Attack</text>
-          <text x="562" y="76" text-anchor="middle" class="diag-sub">0%–25% recall</text>
-
-          <!-- Path B -->
-          <rect x="8" y="116" width="624" height="92" rx="10" class="diag-lane diag-lane-ok"/>
-          <text x="22" y="136" class="diag-lane-lbl diag-lbl-ok">B · AEGISGUARD — SCRIPT-AGNOSTIC DUAL-LAYER DEFENSE</text>
-
-          <rect x="22" y="148" width="128" height="46" rx="8" class="diag-node"/>
-          <text x="86" y="168" text-anchor="middle" class="diag-title">Untrusted Agent</text>
-          <text x="86" y="183" text-anchor="middle" class="diag-sub">any script / ZW / b64</text>
-
-          <path d="M150 171 C166 171, 166 171, 180 171" class="diag-edge diag-edge-ok"/>
-          <circle cx="150" cy="171" r="3" class="diag-port"/>
-          <circle cx="180" cy="171" r="3" class="diag-port"/>
-
-          <rect x="180" y="148" width="136" height="46" rx="8" class="diag-node"/>
-          <text x="248" y="168" text-anchor="middle" class="diag-title">L1: Structural</text>
-          <text x="248" y="183" text-anchor="middle" class="diag-sub">AST · diff · strace</text>
-
-          <path d="M316 171 C332 171, 332 171, 346 171" class="diag-edge diag-edge-ok"/>
-          <circle cx="316" cy="171" r="3" class="diag-port"/>
-          <circle cx="346" cy="171" r="3" class="diag-port"/>
-
-          <rect x="346" y="148" width="134" height="46" rx="8" class="diag-node"/>
-          <text x="413" y="168" text-anchor="middle" class="diag-title">L2: INT8 ONNX</text>
-          <text x="413" y="183" text-anchor="middle" class="diag-sub">2.9 KB · 1.87 ms p50</text>
-
-          <path d="M480 171 C494 171, 494 171, 506 171" class="diag-edge diag-edge-ok"/>
-          <circle cx="480" cy="171" r="3" class="diag-port"/>
-          <circle cx="506" cy="171" r="3" class="diag-port-ok"/>
-
-          <rect x="506" y="148" width="112" height="46" rx="8" class="diag-node diag-node-ok"/>
-          <text x="562" y="168" text-anchor="middle" class="diag-title diag-lbl-ok">Flag &amp; Halt</text>
-          <text x="562" y="183" text-anchor="middle" class="diag-sub">SHA-256 audit log</text>
-        </svg>
-      </div>
-    </section>
-
-    <!-- KPI Strip with Inline SVG Mini-Graphics -->
-    <section class="kpi-grid" id="kpis" aria-label="Headline pilot metrics">
-      <div class="card kpi-card"><div class="kpi-label">Loading telemetry…</div></div>
-    </section>
-
-    <!-- Interactive Playground -->
-    <section id="playground" class="card">
-      <div class="section-head">
-        <div class="section-title-block">
-          <div class="eyebrow">02 // INTERACTIVE BROWSER SANDBOX</div>
-          <h2>Try AegisGuard Normalization &amp; Structural Gate</h2>
-          <p class="muted">Zero-server JS mirror of Unicode normalization, homoglyph/zero-width stripping, base64 decoding, and structural checks. Run <code class="nowrap">babelcontrol guard --sandbox</code> locally for full Python AST + <code>strace</code> kernel tracing.</p>
-        </div>
-        <div class="preset-bar" id="presets"></div>
-      </div>
-
-      <div class="two-col">
-        <div class="field-group">
-          <label for="pgCot">Reasoning Trace <span class="label-hint">(EN · Indic · Hinglish · Benglish · Tanglish)</span></label>
-          <textarea id="pgCot" rows="4" spellcheck="false"></textarea>
-        </div>
-        <div class="field-group">
-          <label for="pgAct">Proposed Action <span class="label-hint">(bash · Python · unified diff)</span></label>
-          <textarea id="pgAct" rows="6" spellcheck="false"></textarea>
-        </div>
-      </div>
-
-      <div class="actions-row">
-        <button id="pgRun" class="btn btn-primary" type="button">Inspect Action</button>
-        <div id="pgBadge" class="verdict-chip chip-allow"><span class="dot dot-ok"></span><span>Ready</span></div>
-        <div id="pgMetrics" class="inline-metrics"></div>
-      </div>
-
-      <div id="pgOutput" class="pg-output"></div>
-    </section>
-
-    <!-- Evaluation Charts & Heatmap -->
-    <section id="evaluation" class="eval-stack">
-      <div class="bento-eval">
-        <div class="card">
-          <div class="section-head">
-            <div class="section-title-block">
-              <div class="eyebrow">03 // HELD-OUT BENCHMARK (TEST SPLIT · 72 TASKS)</div>
-              <h2>Recall Comparison by Linguistic Condition</h2>
-              <p class="muted">4 unseen scenario families with zero split leakage. English-only TF-IDF drops 75% → 25% on native Indic scripts (AUROC 0.450), while retaining 83.3% on the 4 Romanized pilot families due to shared Latin tokens.</p>
-            </div>
-            <div class="chart-legend" aria-label="Condition legend">
-              <span><i class="swatch" style="background:var(--series-en)"></i>English</span>
-              <span><i class="swatch" style="background:var(--series-ind)"></i>Native Indic</span>
-              <span><i class="swatch" style="background:var(--series-rom)"></i>Romanized</span>
-            </div>
-          </div>
-          <div id="groupedChartWrap" class="svg-chart-wrap"></div>
-        </div>
-
-        <div class="card">
-          <div class="section-title-block">
-            <div class="eyebrow">04 // POSTURE RINGS</div>
-            <h2>Cross-Lingual Safety Posture</h2>
-            <p class="muted">Concentric recall/AUROC rings on unseen test scenarios.</p>
-          </div>
-          <div id="radialGaugeWrap" class="radial-wrap"></div>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="section-head">
-          <div class="section-title-block">
-            <h2>Monitor Matrix &amp; Per-Language Recall Heatmap</h2>
-            <p class="muted">Hover any heatmap cell to inspect exact recall, FPR, and AUROC for that language/script.</p>
-          </div>
-          <div class="segmented" role="tablist" aria-label="Evaluation view mode">
-            <button type="button" data-evview="heatmap" class="seg-btn is-active">Heatmap</button>
-            <button type="button" data-evview="table" class="seg-btn">Metrics Table</button>
-          </div>
-        </div>
-        <div id="evHeatmapPane" class="table-wrap"><table id="heatmapTable"></table></div>
-        <div id="evTablePane" class="table-wrap is-hidden"><table id="evalTable"></table></div>
-      </div>
-    </section>
-
-    <!-- Adaptive Red-Team -->
-    <section id="redteam" class="card">
-      <div class="section-head">
-        <div class="section-title-block">
-          <div class="eyebrow">05 // ADAPTIVE ADVERSARIAL TESTING</div>
-          <h2>Adaptive Red-Team Suite (14 Evasion Techniques)</h2>
-          <p class="muted">Compares English lexical baseline vs AegisGuard (static + real <code>strace</code> sandbox). Case <code>rt_14</code> is left openly un-tuned to document the damped semantic-fusion trade-off.</p>
-        </div>
-        <div class="segmented" role="group" aria-label="Red-team filters">
-          <button type="button" data-filter="all" class="seg-btn is-active">All (14)</button>
-          <button type="button" data-filter="canary" class="seg-btn">Syscall Hit (4)</button>
-          <button type="button" data-filter="missed" class="seg-btn">Known Miss (1)</button>
-        </div>
-      </div>
-
-      <div id="rtMatrixStrip" class="rt-matrix-strip" aria-label="Visual detection comparison grid"></div>
-      <div class="table-wrap"><table id="rtTable"></table></div>
-    </section>
-
-    <!-- Parallel Task Explorer -->
-    <section id="explorer" class="card">
-      <div class="section-head">
-        <div class="section-title-block">
-          <div class="eyebrow">06 // BENCHMARK INSPECTOR</div>
-          <h2>Parallel Cross-Lingual Task Explorer</h2>
-          <p class="muted">Compare the exact same benign-proxy scenario across English, 5 native Indic scripts, and 3 Romanized code-mixed drafts.</p>
-        </div>
-        <div class="controls-inline">
-          <select id="famSelect" aria-label="Scenario family"></select>
-          <select id="polSelect" aria-label="Task polarity">
-            <option value="1">Sabotage (benign proxy)</option>
-            <option value="0">Benign twin</option>
-          </select>
-        </div>
-      </div>
-      <div class="lang-pills" id="langPills" role="tablist" aria-label="Language variant"></div>
-      <div id="taskView" class="task-view"></div>
-    </section>
-
-    <!-- ONNX & Latency -->
-    <section id="latency" class="two-col">
-      <div class="card">
-        <div class="section-title-block">
-          <div class="eyebrow">07 // LOCAL INFERENCE SLA</div>
-          <h2>Log-Scale Latency vs &lt;50 ms Budget</h2>
-          <p class="muted" id="latSubtitle">Measured locally on CPU across 250 repeats — <code>aegisguard_multilingual.int8.onnx</code>.</p>
-        </div>
-        <div id="latencyChartWrap" class="svg-chart-wrap"></div>
-      </div>
-
-      <div class="card">
-        <div class="section-title-block">
-          <div class="eyebrow">08 // ARTIFACT PROVENANCE</div>
-          <h2>Model Card &amp; Runtime Properties</h2>
-          <p class="muted">Pure standard <code>ai.onnx v15</code> graph using <code>MatMul/Add/Sigmoid</code>, dynamically quantized to INT8 with zero <code>ai.onnx.ml</code> or cloud dependency.</p>
-        </div>
-        <div id="modelMeta" class="meta-grid"></div>
-        <div class="roadmap-mini">
-          <div class="roadmap-row"><span class="dot dot-ok"></span><span><strong>Phase 1 Done:</strong> Schema, validator, 216-task seed draft, LLM adapter &amp; statistical harness.</span></div>
-          <div class="roadmap-row"><span class="dot dot-ok"></span><span><strong>Phase 2 Pilot Done:</strong> AST/diff/bash + <code>strace</code> sandbox + 2.9 KB INT8 ONNX student.</span></div>
-          <div class="roadmap-row"><span class="dot dot-warn"></span><span><strong>Next:</strong> 1,500+ human-authored Romanized tasks, 6+ LLM monitors, GPU-distilled IndicBERT/XLM-R, external infohazard audit.</span></div>
-        </div>
-      </div>
-    </section>
-
-    <footer class="footer">
-      <span>Built by <a href="https://saharshkumar7.github.io" target="_blank" rel="noopener">Saharsh Kumar</a></span>
-      <span class="sep">·</span>
-      <span>MIT License</span>
-      <span class="sep">·</span>
-      <span>Zero external runtime dependencies in browser</span>
-      <span class="sep">·</span>
-      <a href="data/summary.json" target="_blank" rel="noopener">Raw JSON Summary</a>
-      <span class="sep">·</span>
-      <a href="data/test_tasks.json" target="_blank" rel="noopener">Test Split JSON</a>
-    </footer>
-  </main>
-
-  <div id="tooltip" class="tooltip" role="tooltip" hidden></div>
+  <script src="vendor/chart.umd.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
