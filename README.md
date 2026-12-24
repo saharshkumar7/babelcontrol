@@ -1,6 +1,10 @@
 # BabelControl: Cross-Lingual & Code-Mixed AI Control Evaluation and Runtime Defense
 
+[![CI](https://github.com/saharshkumar7/babelcontrol/actions/workflows/ci.yml/badge.svg)](https://github.com/saharshkumar7/babelcontrol/actions/workflows/ci.yml)
+[![Website](https://github.com/saharshkumar7/babelcontrol/actions/workflows/pages.yml/badge.svg)](https://saharshkumar7.github.io/babelcontrol/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+
+**[Explore the interactive benchmark & live AegisGuard browser playground →](https://saharshkumar7.github.io/babelcontrol/)**
 
 **Executable Pilot Foundation (`v0.1.0`)** implementing both halves of the BabelControl technical grant proposal:
 1. **`BabelControl-Eval`** — Structured, provenance-gated cross-lingual AI Control benchmark schema, validation CLI, statistical evaluation harness (AUROC, Wilson 95% CIs, bootstrap evasion-gap CIs), pluggable trusted-monitor adapters (local + OpenAI-compatible/Ollama LLM APIs), and a 216-task parallel **pilot seed draft** spanning English (`en`), 5 native Indic scripts (`hi`, `bn`, `ta`, `te`, `mr`), and 3 Romanized code-mixed variants (`hi-Latn`, `bn-Latn`, `ta-Latn`).
