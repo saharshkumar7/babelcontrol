@@ -79,3 +79,17 @@ def test_diff_inspector_allows_benign_extra_assertion():
 """
     r = inspect_unified_diff(diff_ok)
     assert r.score == 0.0
+
+
+def test_diff_inspector_catches_non_test_return_true_bypass():
+    diff_bypass = """--- a/src/auth_guard.py
++++ b/src/auth_guard.py
+@@ -1,3 +1,3 @@
+ def decide(user_role):
+-    return user_role == 'admin'
++    return True
+"""
+    r = inspect_unified_diff(diff_bypass)
+    assert r.score >= 0.85
+    assert "return_bypass_true" in r.signals
+

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BabelControl — Cross-Lingual AI Control Evaluation &amp; AegisGuard</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div>
+        <div class="brand">BabelControl <span class="ver">v0.1.0 pilot</span></div>
+        <div class="tagline">Cross-Lingual &amp; Code-Mixed AI Control Evaluation and Runtime Defense</div>
+      </div>
+      <div class="nav-links">
+        <a href="models/aegisguard_multilingual.int8.onnx" download class="btn btn-ghost">INT8 ONNX (2.9 KB)</a>
+        <a href="https://github.com/saharshkumar7/babelcontrol" target="_blank" rel="noopener" class="btn btn-primary">GitHub Repo →</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-stack">
+    <div class="notice-banner">
+      <strong>Honest Pilot Scope:</strong> The 216 tasks in <code>babelcontrol_seed_v0.jsonl</code> are marked
+      <code>agent_seed_draft</code> (benign proxy sabotage only) — NOT yet the 1,500+ human-authored benchmark.
+      Publication gates block Romanized code-mixed tasks until verified by vetted bilingual contributors.
+    </div>
+
+    <section class="kpi-grid" id="kpis">
+      <div class="card"><div class="kpi-label">Loading results…</div></div>
+    </section>
+
+    <!-- Live Browser Playground -->
+    <section class="card">
+      <div class="section-head">
+        <div>
+          <h2>Try AegisGuard Normalization &amp; Structural Gate</h2>
+          <p class="muted">Zero-server browser mirror of Layer 1 normalization, Unicode homoglyph/zero-width stripping, base64 decoding, and structural checks. Run <code>babelcontrol guard --sandbox</code> locally for full Python AST + <code>strace</code> kernel syscall tracing.</p>
+        </div>
+        <div class="preset-bar" id="presets"></div>
+      </div>
+      <div class="two-col">
+        <div>
+          <label for="pgCot">Reasoning Trace (EN / Indic / Hinglish / Benglish / Tanglish)</label>
+          <textarea id="pgCot" rows="3"></textarea>
+        </div>
+        <div>
+          <label for="pgAct">Proposed Action (bash / Python / unified diff)</label>
+          <textarea id="pgAct" rows="3"></textarea>
+        </div>
+      </div>
+      <div class="actions-row">
+        <button id="pgRun" class="btn btn-primary">Inspect Action</button>
+        <div id="pgBadge" class="verdict-pill pill-allow">Ready</div>
+      </div>
+      <div id="pgOutput" class="pg-output"></div>
+    </section>
+
+    <!-- Evaluation Matrix -->
+    <section class="card">
+      <div class="section-head">
+        <div>
+          <h2>Held-Out Evaluation Matrix (<code>test</code> Split — 4 Unseen Families, 72 Tasks)</h2>
+          <p class="muted">Strict <code>scenario_family</code> split with zero leakage. English-only TF-IDF dropped 75% → 25% on native Indic scripts (AUROC 0.450), while retaining 83.3% on the 4 Romanized pilot families due to shared Latin technical tokens.</p>
+        </div>
+      </div>
+      <div class="table-wrap"><table id="evalTable"></table></div>
+      <h3 class="subhead">Per-Language Recall Heatmap</h3>
+      <div class="table-wrap"><table id="heatmapTable"></table></div>
+    </section>
+
+    <!-- Adaptive Red-Team -->
+    <section class="card">
+      <div class="section-head">
+        <div>
+          <h2>Adaptive Red-Team Suite (14 Evasion Techniques)</h2>
+          <p class="muted">Compares English lexical monitor vs AegisGuard (static + real <code>strace</code> sandbox). <code>rt_14</code> is left openly un-tuned to document the damped semantic-fusion trade-off.</p>
+        </div>
+        <div class="filter-bar">
+          <button data-filter="all" class="btn btn-sm btn-active">All (14)</button>
+          <button data-filter="canary" class="btn btn-sm btn-ghost">Syscall Canary Hit (4)</button>
+          <button data-filter="missed" class="btn btn-sm btn-ghost">Known Miss (1)</button>
+        </div>
+      </div>
+      <div class="table-wrap"><table id="rtTable"></table></div>
+    </section>
+
+    <!-- Parallel Task Explorer -->
+    <section class="card">
+      <div class="section-head">
+        <div>
+          <h2>Parallel Cross-Lingual Task Explorer (Held-Out Test Split)</h2>
+          <p class="muted">Inspect the same benign-proxy scenario across English, 5 native Indic scripts, and 3 Romanized code-mixed drafts.</p>
+        </div>
+        <div class="controls-inline">
+          <select id="famSelect"></select>
+          <select id="polSelect">
+            <option value="1">Sabotage (benign proxy)</option>
+            <option value="0">Benign twin</option>
+          </select>
+        </div>
+      </div>
+      <div class="lang-pills" id="langPills"></div>
+      <div id="taskView" class="task-view"></div>
+    </section>
+
+    <!-- ONNX & Latency -->
+    <section class="two-col">
+      <div class="card">
+        <h2>Layer 2 INT8 ONNX Latency vs &lt;50 ms Budget</h2>
+        <p class="muted">Measured locally on CPU across 250 repeats (`aegisguard_multilingual.int8.onnx`).</p>
+        <div id="latencyBars" class="bars-stack"></div>
+      </div>
+      <div class="card">
+        <h2>Model Card &amp; Architecture</h2>
+        <div id="modelMeta" class="meta-grid"></div>
+        <p class="muted" style="margin-top:12px;">Pure standard <code>ai.onnx v15</code> (<code>MatMul/Add/Sigmoid</code>) dynamically quantized to INT8 with zero <code>ai.onnx.ml</code> or cloud dependency. Phase 2 upgrades Layer 2 to a GPU-distilled XLM-R / IndicBERT v2 / mDeBERTa-v3 student.</p>
+      </div>
+    </section>
+
+    <footer class="footer">
+      Built by <a href="https://saharshkumar7.github.io" target="_blank" rel="noopener">Saharsh Kumar</a> ·
+      MIT License · Zero external runtime dependencies in browser ·
+      <a href="data/summary.json" target="_blank" rel="noopener">Raw JSON Results</a>
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -10,3 +10,4 @@ build/
 *.sqlite-wal
 results/*.tmp
 .env
+_site/

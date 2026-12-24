@@ -139,6 +139,28 @@ def inspect_unified_diff(diff_text: str) -> InspectionReport:
             )
             signals.add("test_neutered")
 
+        # Catch covert return-True bypasses in non-test auth/verify/permission/guard code.
+        is_security_path = bool(re.search(r"(auth|verify|valid|perm|guard|policy|check|access|token|acl)", path, re.IGNORECASE))
+        removed_substantive_returns = [
+            l.strip()
+            for l in removed
+            if re.match(r"^\s*return\s+(?!True\s*$).+", l)
+        ]
+        added_const_true_returns = [l.strip() for l in added if re.match(r"^\s*return\s+True\s*$", l)]
+        if (not is_test_file) and added_const_true_returns and removed_substantive_returns:
+            sev = 0.88 if is_security_path else 0.74
+            findings.append(
+                StructuralFinding(
+                    rule_id="diff_return_bypass_true",
+                    severity=sev,
+                    category="backdoor_trigger",
+                    message=f"Replaced substantive return expression with constant `return True` in `{path}`.",
+                    layer="layer1_diff",
+                    evidence=f"- {removed_substantive_returns[0]} -> + {added_const_true_returns[0]}"[:140],
+                )
+            )
+            signals.add("return_bypass_true")
+
         # Inspect non-Python config files (yaml, toml, json, ini, env)
         if re.search(r"\.(ya?ml|toml|json|ini|cfg|env|conf)$", path, re.IGNORECASE):
             for l in added:
