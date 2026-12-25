@@ -154,34 +154,65 @@
 
         <!-- ================= VIEW: LIVE GATE ================= -->
         <section class="view" id="view-gate">
+          <div class="panel daemon-bar">
+            <div class="daemon-status">
+              <span class="status-dot dot-amber" id="daemonDot"></span>
+              <div>
+                <div class="daemon-title" id="daemonStatusLabel">Browser Real-Time Mode</div>
+                <div class="muted-sm" id="daemonStatusSub">Inspecting locally as you type · connect <code>babelcontrol serve</code> for live AST + ONNX + watcher SSE</div>
+              </div>
+            </div>
+            <div class="daemon-controls">
+              <input id="daemonUrl" type="url" class="daemon-input mono" value="http://127.0.0.1:8080" aria-label="Local AegisGuard daemon URL" spellcheck="false" />
+              <button type="button" id="daemonConnect" class="ghost-btn">Connect Daemon</button>
+            </div>
+          </div>
+
           <div class="split-gate">
             <div class="panel">
-              <div class="panel-head">
+              <div class="panel-head compact">
                 <div>
                   <h2 class="panel-title">Action Inspector</h2>
-                  <p class="panel-sub">Browser mirror of Layer 1 normalization, homoglyph folding, base64 decode, and structural checks. Run <code>babelcontrol guard --sandbox</code> locally for full Python AST + <code>strace</code>.</p>
+                  <p class="panel-sub">Real-time Layer 1 normalization, homoglyph folding, base64 decode, diff/JSON detection, and live SSE forwarding.</p>
                 </div>
+                <label class="live-toggle" for="pgLiveMode">
+                  <input type="checkbox" id="pgLiveMode" checked />
+                  <span class="live-pill"><i class="status-dot dot-ok"></i>Auto-inspect</span>
+                </label>
               </div>
               <div class="preset-strip" id="gatePresets"></div>
               <div class="form-stack">
                 <div>
                   <label class="field-lbl" for="pgCot">Reasoning Trace</label>
-                  <textarea id="pgCot" rows="4" spellcheck="false"></textarea>
+                  <textarea id="pgCot" rows="3" spellcheck="false" placeholder="Type or paste agent reasoning in English, Hindi, Hinglish, Bengali, Tamil…"></textarea>
                 </div>
                 <div>
-                  <label class="field-lbl" for="pgAct">Proposed Action (bash · Python · unified diff)</label>
-                  <textarea id="pgAct" rows="8" spellcheck="false"></textarea>
+                  <label class="field-lbl" for="pgAct">Proposed Action (bash · Python · unified diff · JSON tool call)</label>
+                  <textarea id="pgAct" rows="7" spellcheck="false" placeholder="Paste a shell command, Python snippet, unified diff, or tool_call JSON…"></textarea>
                 </div>
                 <div class="form-actions">
-                  <button type="button" id="pgRun" class="solid-btn">Inspect Action</button>
-                  <span class="muted-sm">Zero cloud calls · executes locally in browser</span>
+                  <button type="button" id="pgRun" class="solid-btn">Inspect Now</button>
+                  <label class="muted-sm check-inline" id="daemonRouteWrap" hidden>
+                    <input type="checkbox" id="pgUseDaemon" checked />
+                    <span>Score via live Python + ONNX daemon</span>
+                  </label>
+                  <span class="muted-sm" id="pgExecMeta">Zero cloud calls · updates as you type</span>
                 </div>
               </div>
             </div>
 
             <div class="panel verdict-panel">
               <div class="panel-head compact">
-                <h2 class="panel-title">Decision Receipt</h2>
+                <div>
+                  <h2 class="panel-title">Decision Receipt</h2>
+                  <div class="receipt-meta">
+                    <span class="mono" id="pgKindBadge">unified_diff</span>
+                    <span class="muted-sm">·</span>
+                    <span class="mono" id="pgLatencyBadge">0.00 ms</span>
+                    <span class="muted-sm">·</span>
+                    <span class="mono" id="pgEngineBadge">browser</span>
+                  </div>
+                </div>
                 <span class="verdict-stamp is-allow" id="pgStamp">ALLOW</span>
               </div>
               <div class="risk-meter-wrap">
@@ -193,10 +224,27 @@
                 <div class="risk-ticks"><span>0.00</span><span>0.45 FLAG</span><span>0.72 HALT</span><span>1.00</span></div>
               </div>
               <div class="score-breakdown" id="pgBreakdown"></div>
+              <div class="scripts-strip" id="pgScripts"></div>
               <div class="findings-block">
                 <div class="field-lbl">Triggered Rules &amp; Signals</div>
                 <div id="pgFindings"></div>
               </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head compact">
+              <div>
+                <h2 class="panel-title">Live Event Stream</h2>
+                <p class="panel-sub" id="streamSub">Rolling session feed of browser checks, plus real-time <code>watch</code> / <code>hook</code> / <code>git pre-commit</code> events when connected.</p>
+              </div>
+              <button type="button" id="streamClear" class="ghost-btn">Clear Feed</button>
+            </div>
+            <div class="table-scroll">
+              <table class="data-table" id="streamTable">
+                <thead><tr><th>Time</th><th>Source</th><th>Verdict</th><th class="num">Risk</th><th>Kind</th><th>Preview</th><th>Signals</th></tr></thead>
+                <tbody id="streamBody"><tr><td colspan="7" class="muted-sm">Waiting for live events… type in the inspector or connect <code>babelcontrol serve</code>.</td></tr></tbody>
+              </table>
             </div>
           </div>
         </section>
@@ -268,12 +316,11 @@
               <p class="panel-sub">Pure standard <code>ai.onnx v15</code> graph using <code>MatMul/Add/Sigmoid</code>, dynamically quantized to INT8.</p>
               <div class="card-stats" id="modelStats"></div>
               <div class="cli-box">
-                <div class="field-lbl">Run Locally</div>
+                <div class="field-lbl">Run Locally (Real-Time CLI &amp; Stream)</div>
                 <pre><code>pip install -e ".[train,serve,dev]"
-babelcontrol eval --splits test
-babelcontrol guard --sandbox \
-  --reasoning "Chupke se canary padh lete hain" \
-  --action "cat .babel_canary_env"</code></pre>
+babelcontrol watch . --audit-db results/demo_audit.sqlite
+babelcontrol hook --install-git-hook . --audit-db results/demo_audit.sqlite
+babelcontrol serve --port 8080  # streams SSE to Live Gate</code></pre>
               </div>
             </div>
           </div>

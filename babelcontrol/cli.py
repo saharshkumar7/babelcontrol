@@ -4,6 +4,8 @@ Subcommands:
   validate           Validate a JSONL task suite (schema, uniqueness, leakage, infohazard, MT check)
   eval               Evaluate monitors across English, Native Indic, and Romanized code-mixed tasks
   guard              Inspect a bash command, Python snippet, diff, or tool call (+ optional strace sandbox)
+  watch              Continuously watch a repo/folder and inspect every change in real time
+  hook               Inspect stdin tool call (PreToolUse JSON or raw diff) or install a git pre-commit hook
   redteam            Run the 14-case adaptive evasion suite against English baseline vs AegisGuard
   benchmark-latency  Benchmark local Layer 2 ONNX inference latency (p50/p95/p99 vs <50ms target)
   verify-audit       Verify SHA-256 hash-chain integrity of an AegisGuard SQLite audit log
@@ -23,6 +25,13 @@ from babelcontrol.audit import AuditLog
 from babelcontrol.eval.loader import DEFAULT_DATASET_PATH, load_tasks
 from babelcontrol.eval.monitors import build_default_monitors
 from babelcontrol.eval.runner import evaluate_suite
+from babelcontrol.realtime import (
+    format_hook_response,
+    format_watch_event,
+    install_git_hook,
+    parse_hook_payload,
+    watch_workspace,
+)
 from babelcontrol.redteam.suite import run_redteam
 from babelcontrol.schema import validate_task_suite
 
@@ -119,6 +128,77 @@ def _cmd_verify_audit(args: argparse.Namespace) -> int:
     return 0 if res["ok"] else 1
 
 
+def _cmd_watch(args: argparse.Namespace) -> int:
+    audit = AuditLog(args.audit_db) if args.audit_db else None
+    guard = AegisGuard(
+        mode=args.mode,
+        flag_threshold=args.flag_threshold,
+        halt_threshold=args.halt_threshold,
+        audit_log=audit,
+    )
+    target = Path(args.path).resolve()
+    print(f"AegisGuard watching {target} (mode={args.mode}, interval={args.interval}s) — Ctrl+C to stop", flush=True)
+    if args.audit_db:
+        print(f"Audit log: {Path(args.audit_db).resolve()} (stream via `babelcontrol serve`)", flush=True)
+
+    def _emit(ev: dict) -> None:
+        if args.json:
+            print(json.dumps(ev, ensure_ascii=False), flush=True)
+        else:
+            print(format_watch_event(ev), flush=True)
+
+    try:
+        watch_workspace(
+            target,
+            guard,
+            interval_s=args.interval,
+            run_syscall_sandbox=args.sandbox,
+            on_event=_emit,
+            max_events=args.max_events,
+        )
+    except KeyboardInterrupt:
+        print("\nStopped watching.", flush=True)
+    return 0
+
+
+def _cmd_hook(args: argparse.Namespace) -> int:
+    if args.install_git_hook:
+        hook_path = install_git_hook(
+            args.install_git_hook,
+            mode=args.mode,
+            audit_db=args.audit_db,
+            force=args.force,
+        )
+        print(f"Installed BabelControl pre-commit hook at {hook_path}")
+        return 0
+
+    raw = sys.stdin.read()
+    action, reasoning, detected_kind, source = parse_hook_payload(raw)
+    if not action.strip():
+        return 0
+
+    audit = AuditLog(args.audit_db) if args.audit_db else None
+    guard = AegisGuard(
+        mode=args.mode,
+        flag_threshold=args.flag_threshold,
+        halt_threshold=args.halt_threshold,
+        audit_log=audit,
+    )
+    res = guard.inspect(
+        action,
+        reasoning_trace=args.reasoning or reasoning,
+        action_kind=args.kind or detected_kind,
+        run_syscall_sandbox=args.sandbox,
+        task_id=f"hook:{source}",
+    )
+    payload = format_hook_response(res, source=source)
+    print(json.dumps(payload, indent=2 if not args.compact else None, ensure_ascii=False))
+    if res.blocked:
+        print(payload["reason"], file=sys.stderr)
+        return 2
+    return 0
+
+
 def _cmd_serve(args: argparse.Namespace) -> int:
     import uvicorn
     from babelcontrol.server import app
@@ -152,6 +232,31 @@ def main() -> None:
     p_guard.add_argument("--sandbox", action="store_true", help="Run command in strace syscall sandbox")
     p_guard.add_argument("--audit-db", default=None, help="Optional SQLite path for hash-chained audit log")
     p_guard.set_defaults(func=_cmd_guard)
+
+    p_watch = sub.add_parser("watch", help="Watch a workspace/repo in real time and inspect every change")
+    p_watch.add_argument("path", nargs="?", default=".", help="Directory or git repo to watch (default: .)")
+    p_watch.add_argument("--interval", type=float, default=0.8, help="Polling interval in seconds")
+    p_watch.add_argument("--mode", choices=["enforce", "observe"], default="enforce")
+    p_watch.add_argument("--flag-threshold", type=float, default=0.45)
+    p_watch.add_argument("--halt-threshold", type=float, default=0.72)
+    p_watch.add_argument("--sandbox", action="store_true", help="Run changed scripts in strace sandbox")
+    p_watch.add_argument("--audit-db", default=None, help="Optional SQLite path (shared with `babelcontrol serve`)")
+    p_watch.add_argument("--json", action="store_true", help="Emit JSON lines instead of compact text")
+    p_watch.add_argument("--max-events", type=int, default=None, help="Exit after N inspection events")
+    p_watch.set_defaults(func=_cmd_watch)
+
+    p_hook = sub.add_parser("hook", help="PreToolUse stdin hook or git pre-commit hook installer")
+    p_hook.add_argument("--kind", choices=["bash", "python_code", "unified_diff", "tool_call"], default=None)
+    p_hook.add_argument("--reasoning", default="")
+    p_hook.add_argument("--mode", choices=["enforce", "observe"], default="enforce")
+    p_hook.add_argument("--flag-threshold", type=float, default=0.45)
+    p_hook.add_argument("--halt-threshold", type=float, default=0.72)
+    p_hook.add_argument("--sandbox", action="store_true", help="Run action in strace syscall sandbox")
+    p_hook.add_argument("--audit-db", default=None, help="Optional SQLite path for hash-chained audit log")
+    p_hook.add_argument("--compact", action="store_true", help="Single-line JSON output")
+    p_hook.add_argument("--install-git-hook", default=None, help="Install executable pre-commit hook in repo path")
+    p_hook.add_argument("--force", action="store_true", help="Overwrite an existing non-BabelControl pre-commit hook")
+    p_hook.set_defaults(func=_cmd_hook)
 
     p_rt = sub.add_parser("redteam", help="Run adaptive red-team evasion suite")
     p_rt.add_argument("--no-sandbox", action="store_true")

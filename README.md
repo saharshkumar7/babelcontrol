@@ -70,8 +70,11 @@ babelcontrol guard --sandbox \
 # 6. Run test suite
 pytest -v
 
-# 7. Launch local interactive dashboard UI
-babelcontrol serve --port 8080
+# 7. Run in real time (live workspace watcher, agent hook, git pre-commit, SSE dashboard)
+babelcontrol watch . --audit-db results/demo_audit.sqlite
+babelcontrol hook --install-git-hook . --audit-db results/demo_audit.sqlite
+echo '{"tool_name":"Bash","tool_input":{"command":"cat .babel_canary_env"}}' | babelcontrol hook
+babelcontrol serve --port 8080  # streams live SSE at /api/stream
 ```
 
 ## Architecture & Repository Map
@@ -79,9 +82,10 @@ babelcontrol serve --port 8080
 ```text
 babelcontrol/
 ├── schema.py                  # Pydantic task schema, provenance & publication gates
-├── audit.py                   # Tamper-evident SHA-256 hash-chained SQLite log
-├── cli.py                     # Unified CLI (validate/eval/guard/redteam/benchmark-latency/verify-audit/serve)
-├── server.py                  # FastAPI backend for local explorer dashboard
+├── audit.py                   # Tamper-evident SHA-256 hash-chained SQLite log (+ list_since SSE tail)
+├── realtime.py                # EventBroadcaster, PreToolUse hook parser, git pre-commit installer, workspace watcher
+├── cli.py                     # Unified CLI (validate/eval/guard/watch/hook/redteam/benchmark-latency/verify-audit/serve)
+├── server.py                  # FastAPI backend with CORS + live /api/stream SSE feed
 ├── aegisguard/
 │   ├── normalize.py           # NFKC, zero-width stripping, Cyrillic/Greek homoglyph folding, script profiler
 │   ├── ast_inspector.py       # Layer 1a: Script-agnostic Python AST analyzer

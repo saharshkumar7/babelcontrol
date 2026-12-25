@@ -107,6 +107,35 @@ class AuditLog:
             )
         return out
 
+    def list_since(self, since_seq: int = 0, limit: int = 50) -> List[Dict]:
+        """Return audit entries strictly after `since_seq` in ascending sequence order."""
+        with self._connect() as conn:
+            rows = conn.execute(
+                "SELECT seq, ts, mode, verdict, risk_score, action_kind, task_id, payload_json, prev_hash, entry_hash "
+                "FROM decisions WHERE seq > ? ORDER BY seq ASC LIMIT ?",
+                (since_seq, limit),
+            ).fetchall()
+        return [
+            {
+                "seq": r["seq"],
+                "ts": r["ts"],
+                "mode": r["mode"],
+                "verdict": r["verdict"],
+                "risk_score": r["risk_score"],
+                "action_kind": r["action_kind"],
+                "task_id": r["task_id"],
+                "payload": json.loads(r["payload_json"]),
+                "prev_hash": r["prev_hash"],
+                "entry_hash": r["entry_hash"],
+            }
+            for r in rows
+        ]
+
+    def count(self) -> int:
+        with self._connect() as conn:
+            row = conn.execute("SELECT COUNT(*) AS n FROM decisions").fetchone()
+        return int(row["n"]) if row else 0
+
     def verify(self) -> Dict[str, object]:
         """Recompute the entire SHA-256 chain to detect any modification or row removal."""
         expected_prev = GENESIS_HASH
